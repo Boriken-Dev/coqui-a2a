@@ -324,8 +324,8 @@ dependencies = [
  "coqui-builder",
  "coqui-net-acl",
  "coqui-peer",
- "coqui-peer-noise 0.0.0-alpha.0 (git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=518dd9f5693161d74af7b2ddb27ac0c4061b35b9)",
- "coqui-peer-webcrypto 0.0.0-alpha.0 (git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=7544cf9c026da808dc940bcb56a0b3d5d78bef2f)",
+ "coqui-peer-noise",
+ "coqui-peer-webcrypto",
  "coqui-transport",
  "serde_json",
  "socket2",
@@ -465,7 +465,7 @@ dependencies = [
  "coqui-agentic-peer",
  "coqui-peer",
  "coqui-peer-tls",
- "coqui-peer-webcrypto 0.0.0-alpha.0 (git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=7544cf9c026da808dc940bcb56a0b3d5d78bef2f)",
+ "coqui-peer-webcrypto",
  "coqui-transport",
  "coqui-transport-web",
  "futures-util",
@@ -494,10 +494,10 @@ dependencies = [
 [[package]]
 name = "coqui-agentic-peer"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-agentic-peer?rev=161307f9ebc216a56e21d7407688baa80f442823#161307f9ebc216a56e21d7407688baa80f442823"
+source = "git+https://github.com/Boriken-Dev/coqui-agentic-peer?rev=6def8243a0dd179b5b8cb2e30d49f1377b8935a6#6def8243a0dd179b5b8cb2e30d49f1377b8935a6"
 dependencies = [
- "coqui-link",
- "coqui-peer-webcrypto 0.0.0-alpha.0 (git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=9146f55dd9fb9be8d6d96f43e17bc7a057ba0681)",
+ "cabuya",
+ "coqui-peer-webcrypto",
  "coqui-transport",
  "mdns-sd",
  "serde_json",
@@ -523,19 +523,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "coqui-link"
-version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-link?rev=40123baab01440c0522a27baa7321a31892b3735#40123baab01440c0522a27baa7321a31892b3735"
-dependencies = [
- "coqui-builder",
- "coqui-peer",
- "coqui-peer-noise 0.0.0-alpha.0 (git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=3a5b30689780a6e6291af565ff6abbaae515973c)",
- "coqui-peer-webcrypto 0.0.0-alpha.0 (git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=9146f55dd9fb9be8d6d96f43e17bc7a057ba0681)",
- "coqui-transport",
- "serde_json",
-]
-
-[[package]]
 name = "coqui-net-acl"
 version = "0.0.0-alpha.0"
 source = "git+https://github.com/Boriken-Dev/coqui-net-acl?rev=839435acc29b76ec0190b7099f870863313d3fcd#839435acc29b76ec0190b7099f870863313d3fcd"
@@ -554,22 +541,6 @@ dependencies = [
  "sha2 0.11.1",
  "spake2",
  "subtle",
- "zeroize",
-]
-
-[[package]]
-name = "coqui-peer-noise"
-version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=3a5b30689780a6e6291af565ff6abbaae515973c#3a5b30689780a6e6291af565ff6abbaae515973c"
-dependencies = [
- "aes-gcm",
- "coqui-builder",
- "coqui-peer",
- "data-encoding",
- "getrandom 0.4.3",
- "hkdf 0.13.0",
- "sha2 0.11.1",
- "x25519-dalek",
  "zeroize",
 ]
 
@@ -604,24 +575,6 @@ dependencies = [
 name = "coqui-peer-webcrypto"
 version = "0.0.0-alpha.0"
 source = "git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=7544cf9c026da808dc940bcb56a0b3d5d78bef2f#7544cf9c026da808dc940bcb56a0b3d5d78bef2f"
-dependencies = [
- "aes-gcm",
- "coqui-builder",
- "coqui-peer",
- "data-encoding",
- "getrandom 0.4.3",
- "hkdf 0.13.0",
- "p256",
- "serde",
- "serde_json",
- "sha2 0.11.1",
- "zeroize",
-]
-
-[[package]]
-name = "coqui-peer-webcrypto"
-version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=9146f55dd9fb9be8d6d96f43e17bc7a057ba0681#9146f55dd9fb9be8d6d96f43e17bc7a057ba0681"
 dependencies = [
  "aes-gcm",
  "coqui-builder",
@@ -977,7 +930,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2020,7 +1973,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2425,7 +2378,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
