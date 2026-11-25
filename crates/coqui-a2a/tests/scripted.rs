@@ -7,9 +7,9 @@ use std::sync::{Condvar, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use cabuya::mux::{CloseReason, Frame, Limits, Mux, Side};
 use coqui_a2a::model::{Message, Role, SendMessageRequest, SendMessageResponse};
 use coqui_a2a::{Client, ClientError};
-use coqui_link::mux::{CloseReason, Frame, Limits, Mux, Side};
 use coqui_transport::{Channel, Failure};
 use serde_json::json;
 

@@ -11,9 +11,9 @@ use std::process::{Child, ChildStdout, Command, Output, Stdio};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use cabuya::link::Services;
+use cabuya::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_a2a::{PROTOCOL, Server};
-use coqui_link::link::Services;
-use coqui_link::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_peer_webcrypto::{Identity, Trust};
 use support::agent::Echo;
 use support::link::{Host, Setup, WAIT};

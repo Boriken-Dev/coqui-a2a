@@ -11,13 +11,13 @@ use std::sync::{Arc, Mutex, mpsc};
 use std::thread;
 use std::time::Duration;
 
+use cabuya::link::{Services, capabilities};
+use cabuya::mux::LinkStream;
+use cabuya::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_a2a::model::StreamResponse;
 use coqui_a2a::{Client, ClientError, PROTOCOL, Server};
 use coqui_acp::Event;
 use coqui_acp::lines::{DEFAULT_MAX_LINE, over_io};
-use coqui_link::link::{Services, capabilities};
-use coqui_link::mux::LinkStream;
-use coqui_link::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_peer_webcrypto::{Identity, Trust};
 use coqui_transport::Channel as _;
 use serde_json::{Value, json};

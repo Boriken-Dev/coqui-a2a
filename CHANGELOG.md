@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **Breaking:** the link library is renamed from `coqui-link` to `cabuya` (`cabuya::` in Rust, repository `Boriken-Dev/cabuya`, pinned at `7089185`); `cabuya::link::Handler`, `cabuya::mux::Mux` and the like replace the `coqui_link` ones. The wire is unchanged.
 - **Breaking:** the library is on [`coqui-link`](https://github.com/Boriken-Dev/coqui-link) (`40123baa`) and no longer depends on `coqui-agentic-peer`, whose link code moved there: `mux`, `link`, `peers`, `auth`, `pairing` and `forward` are `coqui_link`'s, so a host imports `coqui_link::link::Handler`, `coqui_link::mux::Mux` and the like. `coqui-agentic-peer` (`161307f9`, its `home`) is a dependency of feature `cli` only, and the loopback endpoint needs `coqui-link`'s `forward`, the command its `sealed`. The wire is unchanged: the binding identifier and `coqui-agentic-peer:` keep their spelling.
 
 ### Added

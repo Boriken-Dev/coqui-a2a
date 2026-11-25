@@ -6,6 +6,8 @@ mod support;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+use cabuya::link::Services;
+use cabuya::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_a2a::error::{A2aError, ErrorKind};
 use coqui_a2a::model::{
     AgentCard, AgentSkill, Message, Role, SendMessageRequest, SendMessageResponse, Task, TaskState,
@@ -14,8 +16,6 @@ use coqui_a2a::model::{
 use coqui_a2a::server::Reply;
 use coqui_a2a::wire::{Method, ServiceParameters};
 use coqui_a2a::{Agent, Caller, Client, ClientError, PROTOCOL, Server, Watch};
-use coqui_link::link::Services;
-use coqui_link::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_peer_webcrypto::{Identity, Trust};
 use support::link::{Host, Setup, over_link};
 

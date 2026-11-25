@@ -8,6 +8,9 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
+use cabuya::link::{Services, capabilities};
+use cabuya::mux::{LinkStream, StreamEnd};
+use cabuya::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_a2a::error::ErrorKind;
 use coqui_a2a::model::{
     CancelTaskRequest, GetTaskRequest, ListTasksRequest, SendMessageResponse, StreamResponse,
@@ -15,9 +18,6 @@ use coqui_a2a::model::{
 };
 use coqui_a2a::wire::Method;
 use coqui_a2a::{BINDING, Client, ClientError, PROTOCOL, Server, ServerLimits};
-use coqui_link::link::{Services, capabilities};
-use coqui_link::mux::{LinkStream, StreamEnd};
-use coqui_link::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_peer_webcrypto::{Identity, Trust};
 use coqui_transport::Channel as _;
 use serde_json::{Value, json};
@@ -384,10 +384,7 @@ fn a_running_stream_ends_as_revoked_when_the_grant_goes() {
     });
 }
 
-fn raw_request(
-    mux: &coqui_link::mux::Mux<'_, impl coqui_transport::Channel>,
-    bytes: &[u8],
-) -> Value {
+fn raw_request(mux: &cabuya::mux::Mux<'_, impl coqui_transport::Channel>, bytes: &[u8]) -> Value {
     let stream = mux.open(PROTOCOL).unwrap();
     stream.send(bytes).unwrap_or_else(|error| {
         panic!(
