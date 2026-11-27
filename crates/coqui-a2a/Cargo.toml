@@ -20,7 +20,7 @@ tasks = []
 # The HTTP JSON-RPC endpoint on a loopback address, for A2A software that knows nothing of links.
 loopback = ["cabuya/forward", "dep:axum", "dep:tokio", "dep:futures-util", "dep:hyper", "dep:hyper-util", "dep:subtle", "serde_json/raw_value"]
 # The `coqui-a2a` command.
-cli = ["loopback", "cabuya/sealed", "dep:coqui-agentic-peer", "dep:clap", "dep:coqui-peer", "dep:coqui-peer-webcrypto", "dep:coqui-peer-tls", "dep:rustls", "dep:url", "dep:coqui-transport-web"]
+cli = ["loopback", "cabuya/sealed", "dep:agentic-peer", "dep:clap", "dep:coqui-peer", "dep:coqui-peer-webcrypto", "dep:coqui-peer-tls", "dep:rustls", "dep:url", "dep:coqui-transport-web"]
 
 [[bin]]
 name = "coqui-a2a"
@@ -44,10 +44,10 @@ hyper-util = { version = "0.1", default-features = false, features = ["tokio", "
 subtle = { version = "2.6", default-features = false, optional = true }
 clap = { version = "4", features = ["derive", "env"], optional = true }
 # The command's home: where this user's identity and trust store live.
-coqui-agentic-peer = { git = "https://github.com/Boriken-Dev/coqui-agentic-peer", rev = "6def8243a0dd179b5b8cb2e30d49f1377b8935a6", optional = true }
+agentic-peer = { git = "https://github.com/Boriken-Dev/agentic-peer", rev = "89a89b7fce9818476aaeea020d2a518188957a70", optional = true }
 coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "7544cf9c026da808dc940bcb56a0b3d5d78bef2f", optional = true }
 # The WebSocket dialer of the command.
-coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "df5be67b3a18e23b2d0073eb0f795a49a4221c93", features = ["websocket"], optional = true }
+coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "c24a35d19df3867e222cb458bce2ad782d98c1eb", features = ["websocket"], optional = true }
 # Writing the token file so that two starts at once agree on one token.
 coqui-peer = { version = "=0.0.0-alpha.1", optional = true }
 # The TLS configuration for a wss:// link; the in-band proof, not TLS, decides who the peer is.
@@ -58,9 +58,9 @@ url = { version = "2.5", optional = true }
 [dev-dependencies]
 # The tests prove and pair over the link, and run the loopback endpoint.
 cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "7089185fbd047b676ba9a74963b7509136f4637a", features = ["sealed", "forward"] }
-coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "af005f0f1b49e0b0ec5dff6a6e9b0bca206d3e83" }
+coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "40196b12573f062cda1d6d3995d6afb905fe7ea9" }
 coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "7544cf9c026da808dc940bcb56a0b3d5d78bef2f", features = ["pin"] }
-coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "df5be67b3a18e23b2d0073eb0f795a49a4221c93", features = ["websocket"] }
+coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "c24a35d19df3867e222cb458bce2ad782d98c1eb", features = ["websocket"] }
 proptest = "1"
 url = "2.5"
 

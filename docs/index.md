@@ -10,4 +10,4 @@ Three rules hold the design together:
 
 - **Standards stay standard.** A2A's messages cross the link unchanged, and a client with none of this code keeps working through the loopback command.
 - **One pairing per peer.** `a2a/1` is a grant on the entry pairing made.
-- **One implementation of each thing.** Proof, pairing, sealing and grants live in `cabuya`, discovery in `coqui-agentic-peer`; this crate holds only the mapping of A2A.
+- **One implementation of each thing.** Proof, pairing, sealing and grants live in `cabuya`, discovery in `agentic-peer`; this crate holds only the mapping of A2A.

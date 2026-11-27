@@ -61,7 +61,7 @@ fn the_library_depends_on_the_link_crate_and_no_primitive_of_its_own() {
         "hyper-util",
         "subtle",
         // The command line only.
-        "coqui-agentic-peer",
+        "agentic-peer",
         "coqui-transport-web",
         "clap",
         "coqui-peer",
@@ -74,7 +74,7 @@ fn the_library_depends_on_the_link_crate_and_no_primitive_of_its_own() {
         assert!(
             allowed.contains(&dependency.as_str()),
             "{dependency} is not on the list of what this crate may depend on: if it is a proof, \
-             sealing, pairing or discovery primitive, it belongs in cabuya, or coqui-agentic-peer for discovery"
+             sealing, pairing or discovery primitive, it belongs in cabuya, or agentic-peer for discovery"
         );
     }
     // No hash, cipher, curve or multicast-DNS crate is named here, directly.
@@ -96,8 +96,8 @@ fn the_library_source_names_no_proof_pairing_or_discovery_item() {
         "coqui_peer",
         "cabuya::auth",
         "cabuya::pairing",
-        "coqui_agentic_peer::discovery",
-        "coqui_agentic_peer::companion",
+        "agentic_peer::discovery",
+        "agentic_peer::companion",
         "Sealed",
         "TrustStore",
         "Identity",
