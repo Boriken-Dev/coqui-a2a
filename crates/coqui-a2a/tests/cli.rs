@@ -92,7 +92,7 @@ fn host_for(key: &Path) -> Host {
 fn command(scratch: &Scratch, host: &Host) -> Command {
     let mut command = Command::new(COMMAND);
     command
-        .env("COQUI_AGENTIC_PEER_HOME", &scratch.0)
+        .env("AGENTIC_PEER_HOME", &scratch.0)
         .env_remove("COQUI_A2A_TOKEN_FILE")
         .env_remove("COQUI_A2A_URL")
         .env_remove("COQUI_A2A_LISTEN")
@@ -295,7 +295,7 @@ fn any_paired_peer_is_asked_for_by_name_and_goes_to_the_trust_store() {
     let host = host_for(&scratch.0.join("client.pem"));
     let missing = finished(
         Command::new(COMMAND)
-            .env("COQUI_AGENTIC_PEER_HOME", &scratch.0)
+            .env("AGENTIC_PEER_HOME", &scratch.0)
             .env_remove("COQUI_A2A_TOKEN_FILE")
             .args(["loopback", "--no-token", "--url", host.url().as_str()]),
     );
@@ -305,7 +305,7 @@ fn any_paired_peer_is_asked_for_by_name_and_goes_to_the_trust_store() {
 
     // A store with nobody paired: the host's key is not accepted, which ends the command.
     let status = Command::new(COMMAND)
-        .env("COQUI_AGENTIC_PEER_HOME", &scratch.0)
+        .env("AGENTIC_PEER_HOME", &scratch.0)
         .env_remove("COQUI_A2A_TOKEN_FILE")
         .args(["loopback", "--no-token", "--any-paired-peer"])
         .args(["--url", host.url().as_str()])
@@ -357,7 +357,7 @@ fn a_peer_the_link_cannot_prove_ends_the_command_with_a_failure() {
     // Pinned to a key the host does not hold.
     let wrong = Identity::generate().unwrap().peer_id().to_string();
     let mut child = Command::new(COMMAND)
-        .env("COQUI_AGENTIC_PEER_HOME", &scratch.0)
+        .env("AGENTIC_PEER_HOME", &scratch.0)
         .env_remove("COQUI_A2A_TOKEN_FILE")
         .args(["loopback", "--url", host.url().as_str(), "--peer", &wrong])
         .arg("--identity")

@@ -5,7 +5,7 @@
 ```sh
 coqui-a2a loopback --url ws://127.0.0.1:9000/link --peer sha256:<the agent's peer id>
 # http://127.0.0.1:41873/
-# /home/me/.config/coqui-agentic-peer/a2a-loopback.token
+# /home/me/.config/agentic-peer/a2a-loopback.token
 ```
 
 An A2A client is then pointed at that address, with `Authorization: Bearer <the contents of that file>` on every request. Its `GET /.well-known/agent-card.json` returns the card the agent serves over the link, kept for a minute, and reduced to what says what the agent is:
@@ -23,7 +23,7 @@ Each request becomes one stream on the link ([the binding](binding.md)). Headers
 
 A loopback port is reachable by every program on the machine, and a web page can send requests to it. The endpoint therefore:
 
-- **requires `Authorization: Bearer <token>`** of every request, the card included, and does not forward that header to the agent. By default the token is 32 random bytes in `a2a-loopback.token` in this user's directory, made the first time and the same from then on, and its path is the command's second line of output. The file is mode 600 on Unix. On Windows it takes its directory's access list, which under `%LOCALAPPDATA%` is this user's alone, and this does not check that list, so a `COQUI_AGENTIC_PEER_HOME` or a `--token-file` elsewhere is yours to keep private. `--token-file` names another file. On Unix a file group or others can reach is refused, and on every system so is one that is empty, or holds more than visible ASCII. The comparison takes the same time wherever the token differs, and the length of the token is not secret;
+- **requires `Authorization: Bearer <token>`** of every request, the card included, and does not forward that header to the agent. By default the token is 32 random bytes in `a2a-loopback.token` in this user's directory, made the first time and the same from then on, and its path is the command's second line of output. The file is mode 600 on Unix. On Windows it takes its directory's access list, which under `%LOCALAPPDATA%` is this user's alone, and this does not check that list, so a `AGENTIC_PEER_HOME` or a `--token-file` elsewhere is yours to keep private. `--token-file` names another file. On Unix a file group or others can reach is refused, and on every system so is one that is empty, or holds more than visible ASCII. The comparison takes the same time wherever the token differs, and the length of the token is not secret;
 - **binds a loopback address only**, and refuses any other at start;
 - **refuses any request with an `Origin`** unless `--allow-origin` lists it, including `null`;
 - **refuses what a browser marks as coming from a page**: `Sec-Fetch-Site`, `Sec-Fetch-Dest`, `Sec-Fetch-User`, or a `Sec-Fetch-Mode` other than `cors`, which is how a page's `<img src>` or `no-cors` fetch arrives, with no `Origin`, unless a listed `Origin` came with it. `Sec-Fetch-Mode: cors` alone is not refused, since Node's `fetch` sends it with no page behind it. A browser too old to send these headers meets the token instead; with `--no-token` it can make the endpoint read the card, once for each time a kept card goes, and cannot read the answer;

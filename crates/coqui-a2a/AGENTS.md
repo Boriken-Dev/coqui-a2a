@@ -227,7 +227,7 @@ pub enum LoopbackError { NotLoopback, TokenUndecided, BadToken, BadOrigin(String
 
 ## Environment variables
 
-`COQUI_A2A_URL`, `COQUI_A2A_LISTEN`, `COQUI_A2A_TOKEN_FILE` (flags of `loopback`); `COQUI_AGENTIC_PEER_HOME` (the link crate's identity and trust store directory).
+`COQUI_A2A_URL`, `COQUI_A2A_LISTEN`, `COQUI_A2A_TOKEN_FILE` (flags of `loopback`); `AGENTIC_PEER_HOME` (the link crate's identity and trust store directory).
 
 ## Gotchas
 

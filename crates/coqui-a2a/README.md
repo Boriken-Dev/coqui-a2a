@@ -104,7 +104,7 @@ coqui-a2a loopback --url ws://127.0.0.1:9000/link --peer sha256:<the agent's pee
 | `--answer-timeout` | | seconds the agent has to say anything to an operation, default 300 |
 | `--ca-file` | | roots that must vouch for a `wss://` certificate |
 
-`COQUI_AGENTIC_PEER_HOME` places the identity and trust store. Exit status: 0 stopped, 1 failed (the proof was refused, the endpoint could not start), 2 the invocation was wrong. See the [loopback page](https://boriken-dev.github.io/coqui-a2a/loopback/).
+`AGENTIC_PEER_HOME` places the identity and trust store. Exit status: 0 stopped, 1 failed (the proof was refused, the endpoint could not start), 2 the invocation was wrong. See the [loopback page](https://boriken-dev.github.io/coqui-a2a/loopback/).
 
 ## API overview
 

@@ -69,7 +69,7 @@ const serverId = await serverLine();
 const loopback = spawn(
   loopbackBin,
   ["loopback", "--url", `ws://127.0.0.1:${port}/link`, "--identity", join(dir, "client.pem"), "--peer", serverId],
-  { stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, COQUI_AGENTIC_PEER_HOME: dir } },
+  { stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, AGENTIC_PEER_HOME: dir } },
 );
 children.push(loopback);
 const loopbackLine = lines(loopback);

@@ -39,7 +39,7 @@ const MAX_TOKEN_FILE: u64 = 4096;
     name = "coqui-a2a",
     version,
     after_help = "Environment: COQUI_A2A_URL, COQUI_A2A_LISTEN, COQUI_A2A_TOKEN_FILE (flags above), \
-                  and COQUI_AGENTIC_PEER_HOME for the identity and trust store."
+                  and AGENTIC_PEER_HOME for the identity and trust store."
 )]
 struct Cli {
     #[command(subcommand)]
