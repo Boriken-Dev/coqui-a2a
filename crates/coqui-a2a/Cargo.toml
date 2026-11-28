@@ -44,7 +44,7 @@ hyper-util = { version = "0.1", default-features = false, features = ["tokio", "
 subtle = { version = "2.6", default-features = false, optional = true }
 clap = { version = "4", features = ["derive", "env"], optional = true }
 # The command's home: where this user's identity and trust store live.
-agentic-peer = { git = "https://github.com/Boriken-Dev/agentic-peer", rev = "19414c27507dfd35d10552159463b5b7cea11c39", optional = true }
+agentic-peer = { git = "https://github.com/Boriken-Dev/agentic-peer", rev = "be5c766ef5ca2b5baeb20df3ce254f973d744456", optional = true }
 coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "d5e8cc4792f7d6e69921822da59ee6e10324cb9a", optional = true }
 # The WebSocket dialer of the command.
 coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "51ec0f127dbba5100ea709d36724e49c4829c351", features = ["websocket"], optional = true }
@@ -58,7 +58,7 @@ url = { version = "2.5", optional = true }
 [dev-dependencies]
 # The tests prove and pair over the link, and run the loopback endpoint.
 cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "5fb2a34cb2b3fb5b289b6958c145a5f124ff5879", features = ["sealed", "forward"] }
-coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "171e08ec92af4044377bcae77e9fb6aa391ca499" }
+coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "51ac1036ba7bc2116d0ab5bda7b76a86bb02ed1b" }
 coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "d5e8cc4792f7d6e69921822da59ee6e10324cb9a", features = ["pin"] }
 coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "51ec0f127dbba5100ea709d36724e49c4829c351", features = ["websocket"] }
 proptest = "1"

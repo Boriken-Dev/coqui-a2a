@@ -83,7 +83,7 @@ dependencies = [
 [[package]]
 name = "agentic-peer"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=19414c27507dfd35d10552159463b5b7cea11c39#19414c27507dfd35d10552159463b5b7cea11c39"
+source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=be5c766ef5ca2b5baeb20df3ce254f973d744456#be5c766ef5ca2b5baeb20df3ce254f973d744456"
 dependencies = [
  "cabuya",
  "coqui-peer-webcrypto",
@@ -497,7 +497,7 @@ dependencies = [
 [[package]]
 name = "coqui-acp"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=171e08ec92af4044377bcae77e9fb6aa391ca499#171e08ec92af4044377bcae77e9fb6aa391ca499"
+source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=51ac1036ba7bc2116d0ab5bda7b76a86bb02ed1b#51ac1036ba7bc2116d0ab5bda7b76a86bb02ed1b"
 dependencies = [
  "agent-client-protocol",
  "futures",
@@ -930,7 +930,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1973,7 +1973,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2378,7 +2378,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
