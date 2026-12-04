@@ -497,7 +497,7 @@ dependencies = [
 [[package]]
 name = "coqui-acp"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=678bc8fa26a1ded24c7b54a2021b3d1774799f2a#678bc8fa26a1ded24c7b54a2021b3d1774799f2a"
+source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=ead4877c883b7220dbb910d42fa73e477c6096f5#ead4877c883b7220dbb910d42fa73e477c6096f5"
 dependencies = [
  "agent-client-protocol",
  "futures",
