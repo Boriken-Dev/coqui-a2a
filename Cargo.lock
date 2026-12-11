@@ -83,7 +83,7 @@ dependencies = [
 [[package]]
 name = "agentic-peer"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=a86ee4b50da025a6fb272ce4fe0f9980309008e3#a86ee4b50da025a6fb272ce4fe0f9980309008e3"
+source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=0363cc0321e60f4302cf5c60b7e830f80c0f85fc#0363cc0321e60f4302cf5c60b7e830f80c0f85fc"
 dependencies = [
  "cabuya",
  "coqui-peer-webcrypto",
@@ -332,7 +332,7 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 [[package]]
 name = "cabuya"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/cabuya?rev=51ba6db545b64d4b0d9732df3b3f7798d9e6f1e6#51ba6db545b64d4b0d9732df3b3f7798d9e6f1e6"
+source = "git+https://github.com/Boriken-Dev/cabuya?rev=ff4320e1c91b4a5c37d5286a049ad341a498ee2c#ff4320e1c91b4a5c37d5286a049ad341a498ee2c"
 dependencies = [
  "coqui-builder",
  "coqui-net-acl",
