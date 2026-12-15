@@ -28,8 +28,8 @@ path = "src/main.rs"
 required-features = ["cli"]
 
 [dependencies]
-cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "ff4320e1c91b4a5c37d5286a049ad341a498ee2c" }
-coqui-transport = { git = "https://github.com/Boriken-Dev/coqui-transport", rev = "996d917b6bed237fe0a54b6a05bdcdd1dd307a62", default-features = false }
+cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "88c09432431c306ec137acfa0e7faf7a7bfa2808" }
+coqui-transport = { git = "https://github.com/Boriken-Dev/coqui-transport", rev = "3eb6ba03b4b9dbc1020d6847ab6452bc19d5019a", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Timestamps in the form the specification fixes: ISO 8601 in UTC.
@@ -44,10 +44,10 @@ hyper-util = { version = "0.1", default-features = false, features = ["tokio", "
 subtle = { version = "2.6", default-features = false, optional = true }
 clap = { version = "4", features = ["derive", "env"], optional = true }
 # The command's home: where this user's identity and trust store live.
-agentic-peer = { git = "https://github.com/Boriken-Dev/agentic-peer", rev = "0363cc0321e60f4302cf5c60b7e830f80c0f85fc", optional = true }
-coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "d5e8cc4792f7d6e69921822da59ee6e10324cb9a", optional = true }
+agentic-peer = { git = "https://github.com/Boriken-Dev/agentic-peer", rev = "f3bb255c36138e745e3fc61d3edd99893bc2cdd1", optional = true }
+coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "23b104f51181a5f8ddd5f1a63b4adcc68e9bf624", optional = true }
 # The WebSocket dialer of the command.
-coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "0e2e35ec995b03dd4700355cae90c6f8cc59e648", features = ["websocket"], optional = true }
+coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "fd9439260619bfd5d41ca3718e5fbc0c2ae6593e", features = ["websocket"], optional = true }
 # Writing the token file so that two starts at once agree on one token.
 coqui-peer = { version = "=0.0.0-alpha.1", optional = true }
 # The TLS configuration for a wss:// link; the in-band proof, not TLS, decides who the peer is.
@@ -57,10 +57,10 @@ url = { version = "2.5", optional = true }
 
 [dev-dependencies]
 # The tests prove and pair over the link, and run the loopback endpoint.
-cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "ff4320e1c91b4a5c37d5286a049ad341a498ee2c", features = ["sealed", "forward"] }
-coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "ead4877c883b7220dbb910d42fa73e477c6096f5" }
-coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "d5e8cc4792f7d6e69921822da59ee6e10324cb9a", features = ["pin"] }
-coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "0e2e35ec995b03dd4700355cae90c6f8cc59e648", features = ["websocket"] }
+cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "88c09432431c306ec137acfa0e7faf7a7bfa2808", features = ["sealed", "forward"] }
+coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "7473cdcfcf806af9b98357c10598a57e3c544835" }
+coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "23b104f51181a5f8ddd5f1a63b4adcc68e9bf624", features = ["pin"] }
+coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "fd9439260619bfd5d41ca3718e5fbc0c2ae6593e", features = ["websocket"] }
 proptest = "1"
 url = "2.5"
 
