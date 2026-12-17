@@ -83,7 +83,7 @@ dependencies = [
 [[package]]
 name = "agentic-peer"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=f3bb255c36138e745e3fc61d3edd99893bc2cdd1#f3bb255c36138e745e3fc61d3edd99893bc2cdd1"
+source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=685baf49b58360f66c2b5a9aacb2586b4c7237d8#685baf49b58360f66c2b5a9aacb2586b4c7237d8"
 dependencies = [
  "cabuya",
  "coqui-peer-webcrypto",
@@ -332,7 +332,7 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 [[package]]
 name = "cabuya"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/cabuya?rev=88c09432431c306ec137acfa0e7faf7a7bfa2808#88c09432431c306ec137acfa0e7faf7a7bfa2808"
+source = "git+https://github.com/Boriken-Dev/cabuya?rev=040660e08d0f0971dda51492e5eedbe00639aa13#040660e08d0f0971dda51492e5eedbe00639aa13"
 dependencies = [
  "coqui-builder",
  "coqui-net-acl",
@@ -497,7 +497,7 @@ dependencies = [
 [[package]]
 name = "coqui-acp"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=7473cdcfcf806af9b98357c10598a57e3c544835#7473cdcfcf806af9b98357c10598a57e3c544835"
+source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=4340e2801ed220ed5cf5870ecf5bf0506ee6c9d4#4340e2801ed220ed5cf5870ecf5bf0506ee6c9d4"
 dependencies = [
  "agent-client-protocol",
  "futures",
@@ -507,7 +507,7 @@ dependencies = [
 [[package]]
 name = "coqui-builder"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-builder?rev=fe34266ebf4d5d80ea083bfe28b7683304587fda#fe34266ebf4d5d80ea083bfe28b7683304587fda"
+source = "git+https://github.com/Boriken-Dev/coqui-builder?rev=8b640c314b7a08abaf7e58c66c04c818b4f32ad9#8b640c314b7a08abaf7e58c66c04c818b4f32ad9"
 dependencies = [
  "coqui-builder-derive",
 ]
@@ -515,7 +515,7 @@ dependencies = [
 [[package]]
 name = "coqui-builder-derive"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-builder?rev=fe34266ebf4d5d80ea083bfe28b7683304587fda#fe34266ebf4d5d80ea083bfe28b7683304587fda"
+source = "git+https://github.com/Boriken-Dev/coqui-builder?rev=8b640c314b7a08abaf7e58c66c04c818b4f32ad9#8b640c314b7a08abaf7e58c66c04c818b4f32ad9"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -525,12 +525,12 @@ dependencies = [
 [[package]]
 name = "coqui-net-acl"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-net-acl?rev=5dde160a0e116d6f1486f717cc44448ad3415f5b#5dde160a0e116d6f1486f717cc44448ad3415f5b"
+source = "git+https://github.com/Boriken-Dev/coqui-net-acl?rev=7c0698359da28a177a159d0f25e25ed0ae5eae7c#7c0698359da28a177a159d0f25e25ed0ae5eae7c"
 
 [[package]]
 name = "coqui-peer"
 version = "0.0.0-alpha.1"
-source = "git+https://github.com/Boriken-Dev/coqui-peer?rev=b3129d7491a8d041f7e03b483f0bdf5b48abe6fb#b3129d7491a8d041f7e03b483f0bdf5b48abe6fb"
+source = "git+https://github.com/Boriken-Dev/coqui-peer?rev=77490317988a2e90b72f3a877e321f16a7f6271b#77490317988a2e90b72f3a877e321f16a7f6271b"
 dependencies = [
  "coqui-builder",
  "data-encoding",
@@ -548,7 +548,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-noise"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=c82fcee06a4335e5c7e314fe5a24f23b719fc01b#c82fcee06a4335e5c7e314fe5a24f23b719fc01b"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=4e11bf82a001f3ee35748adac03d608be1c765fb#4e11bf82a001f3ee35748adac03d608be1c765fb"
 dependencies = [
  "aes-gcm",
  "coqui-builder",
@@ -564,7 +564,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-tls"
 version = "0.0.0-alpha.1"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-tls?rev=f0a039db2879cc1fbd0c7fa6ff1dae398514e0d4#f0a039db2879cc1fbd0c7fa6ff1dae398514e0d4"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-tls?rev=8244831bf9904413f0ddcd68e27bcd5528ceada1#8244831bf9904413f0ddcd68e27bcd5528ceada1"
 dependencies = [
  "coqui-builder",
  "coqui-peer",
@@ -575,7 +575,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-webcrypto"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=23b104f51181a5f8ddd5f1a63b4adcc68e9bf624#23b104f51181a5f8ddd5f1a63b4adcc68e9bf624"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=aeddc23835da3946f52d6ffbbe243a6352bfac55#aeddc23835da3946f52d6ffbbe243a6352bfac55"
 dependencies = [
  "aes-gcm",
  "coqui-builder",
@@ -593,7 +593,7 @@ dependencies = [
 [[package]]
 name = "coqui-transport"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-transport?rev=3eb6ba03b4b9dbc1020d6847ab6452bc19d5019a#3eb6ba03b4b9dbc1020d6847ab6452bc19d5019a"
+source = "git+https://github.com/Boriken-Dev/coqui-transport?rev=0474d3d1942c94d53f4ebf80f074faf66cb61c12#0474d3d1942c94d53f4ebf80f074faf66cb61c12"
 dependencies = [
  "coqui-builder",
 ]
@@ -601,7 +601,7 @@ dependencies = [
 [[package]]
 name = "coqui-transport-web"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-transport-web?rev=fd9439260619bfd5d41ca3718e5fbc0c2ae6593e#fd9439260619bfd5d41ca3718e5fbc0c2ae6593e"
+source = "git+https://github.com/Boriken-Dev/coqui-transport-web?rev=229434c420a9a55282c6b2e413cff905eb8721d8#229434c420a9a55282c6b2e413cff905eb8721d8"
 dependencies = [
  "coqui-builder",
  "coqui-transport",
