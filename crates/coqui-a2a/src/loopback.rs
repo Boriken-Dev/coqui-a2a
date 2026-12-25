@@ -1556,7 +1556,8 @@ mod tests {
     use super::*;
 
     /// A peer that answers the first request with as many items as the stream's window lets it, and
-    /// counts what the client has read by the credit it gives back.
+    /// counts what the client has read by the credit it gives back: the mux returns credit in batches,
+    /// so it is the bytes credited, not the frames, that say how many items were read.
     #[derive(Default)]
     struct Flood {
         item: Vec<u8>,
@@ -1571,8 +1572,8 @@ mod tests {
                 Some(Frame::Data { stream, .. }) => {
                     *self.stream.lock().unwrap() = Some(stream);
                 }
-                Some(Frame::Credit { .. }) => {
-                    self.read.fetch_add(1, Ordering::SeqCst);
+                Some(Frame::Credit { bytes, .. }) => {
+                    self.read.fetch_add(bytes as usize, Ordering::SeqCst);
                 }
                 _ => {}
             }
@@ -1584,8 +1585,9 @@ mod tests {
             let Some(stream) = *self.stream.lock().unwrap() else {
                 return Err(Failure::Timeout);
             };
-            let unread = self.sent.load(Ordering::SeqCst) - self.read.load(Ordering::SeqCst);
-            if unread * self.item.len() >= 1 << 20 {
+            let unread = self.sent.load(Ordering::SeqCst) * self.item.len()
+                - self.read.load(Ordering::SeqCst);
+            if unread >= 1 << 20 {
                 return Err(Failure::Timeout);
             }
             self.sent.fetch_add(1, Ordering::SeqCst);
@@ -1599,6 +1601,13 @@ mod tests {
         }
 
         fn close(&self) {}
+    }
+
+    impl Flood {
+        /// The items the client has read: what it credited, in whole items.
+        fn items_read(&self) -> usize {
+            self.read.load(Ordering::SeqCst) / self.item.len()
+        }
     }
 
     fn flood_of(bytes: usize) -> Flood {
@@ -1636,7 +1645,7 @@ mod tests {
                 // A second with nothing read: a relay that is only slow is not what this is about.
                 while quiet < 50 {
                     thread::sleep(Duration::from_millis(20));
-                    let now = flood.read.load(Ordering::SeqCst);
+                    let now = flood.items_read();
                     quiet = if now == read { quiet + 1 } else { 0 };
                     read = now;
                 }
