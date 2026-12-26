@@ -58,7 +58,7 @@ url = { version = "2.5", optional = true }
 [dev-dependencies]
 # The tests prove and pair over the link, and run the loopback endpoint.
 cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "75a62bcd19df197c3bc3e3b485baf80ffbb0ecaf", features = ["sealed", "forward"] }
-coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "15f7d6196d12ab5b4f5fbdf87bf60944ce083a87" }
+coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "0ee8fbdfa35347387cee435e2b54f82c02965e38" }
 coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "aeddc23835da3946f52d6ffbbe243a6352bfac55", features = ["pin"] }
 coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "229434c420a9a55282c6b2e413cff905eb8721d8", features = ["websocket"] }
 proptest = "1"
