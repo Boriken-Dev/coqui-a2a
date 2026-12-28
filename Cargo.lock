@@ -83,7 +83,7 @@ dependencies = [
 [[package]]
 name = "agentic-peer"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=7fb6e6d3017aac82b0bf0ea36cf24ff0c15d0578#7fb6e6d3017aac82b0bf0ea36cf24ff0c15d0578"
+source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=866b290ef1d82ce07d2996539ca93970e9621ffb#866b290ef1d82ce07d2996539ca93970e9621ffb"
 dependencies = [
  "cabuya",
  "coqui-peer-webcrypto",
@@ -332,7 +332,7 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 [[package]]
 name = "cabuya"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/cabuya?rev=0596853f416c178d3c600ae243554953e91d9f27#0596853f416c178d3c600ae243554953e91d9f27"
+source = "git+https://github.com/Boriken-Dev/cabuya?rev=dd94f6e4d1a5c5c1a02339997c6adbf17053d391#dd94f6e4d1a5c5c1a02339997c6adbf17053d391"
 dependencies = [
  "coqui-builder",
  "coqui-net-acl",
@@ -497,7 +497,7 @@ dependencies = [
 [[package]]
 name = "coqui-acp"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=97c8c98d1cfec0bf88e1e6b2528aa30ef2d50da4#97c8c98d1cfec0bf88e1e6b2528aa30ef2d50da4"
+source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=db49d1e161f5fb391f61cb33668ed2dce21250ae#db49d1e161f5fb391f61cb33668ed2dce21250ae"
 dependencies = [
  "agent-client-protocol",
  "futures",
@@ -530,7 +530,7 @@ source = "git+https://github.com/Boriken-Dev/coqui-net-acl?rev=c8e7f7c1c566ba050
 [[package]]
 name = "coqui-peer"
 version = "0.0.0-alpha.1"
-source = "git+https://github.com/Boriken-Dev/coqui-peer?rev=0af42bb803bf8f8f3e1c3fa96be05e44f8436429#0af42bb803bf8f8f3e1c3fa96be05e44f8436429"
+source = "git+https://github.com/Boriken-Dev/coqui-peer?rev=51447094f485bf2a715939d76c6d8c3d1cddaa9b#51447094f485bf2a715939d76c6d8c3d1cddaa9b"
 dependencies = [
  "coqui-builder",
  "data-encoding",
@@ -548,7 +548,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-noise"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=56463706136373f8c05f91d165559f160dea037e#56463706136373f8c05f91d165559f160dea037e"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=516fd5d6b3209f4b002acae4b97482f3d3435a4f#516fd5d6b3209f4b002acae4b97482f3d3435a4f"
 dependencies = [
  "aes-gcm",
  "coqui-builder",
@@ -565,7 +565,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-tls"
 version = "0.0.0-alpha.1"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-tls?rev=427daf8d130e2a55fc9288c7953bab79ab0b13cc#427daf8d130e2a55fc9288c7953bab79ab0b13cc"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-tls?rev=c3d665a5821a415fb6d83a488282bab2baca1e9a#c3d665a5821a415fb6d83a488282bab2baca1e9a"
 dependencies = [
  "coqui-builder",
  "coqui-peer",
@@ -576,7 +576,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-webcrypto"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=7c6b7456637f0f2963657a59bdc38a3d36997b6a#7c6b7456637f0f2963657a59bdc38a3d36997b6a"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=784cb5ea5227fc979df510c7befe47dd19ce33eb#784cb5ea5227fc979df510c7befe47dd19ce33eb"
 dependencies = [
  "aes-gcm",
  "coqui-builder",
@@ -594,7 +594,7 @@ dependencies = [
 [[package]]
 name = "coqui-transport"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-transport?rev=518f6b692f6e89fa2a22a6960c10b20984081a1f#518f6b692f6e89fa2a22a6960c10b20984081a1f"
+source = "git+https://github.com/Boriken-Dev/coqui-transport?rev=c8b3829786393f89f34b892d223a394d9af1e7d1#c8b3829786393f89f34b892d223a394d9af1e7d1"
 dependencies = [
  "coqui-builder",
 ]
@@ -602,7 +602,7 @@ dependencies = [
 [[package]]
 name = "coqui-transport-web"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-transport-web?rev=171a3ac9d6c680560f0af0082e51e0b2db6741ce#171a3ac9d6c680560f0af0082e51e0b2db6741ce"
+source = "git+https://github.com/Boriken-Dev/coqui-transport-web?rev=3658e278d9772bcff522e51a1cf9a2bbd005c614#3658e278d9772bcff522e51a1cf9a2bbd005c614"
 dependencies = [
  "coqui-builder",
  "coqui-transport",
@@ -1990,9 +1990,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.47"
+version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
  "once_cell",
  "ring",
