@@ -83,7 +83,7 @@ dependencies = [
 [[package]]
 name = "agentic-peer"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=866b290ef1d82ce07d2996539ca93970e9621ffb#866b290ef1d82ce07d2996539ca93970e9621ffb"
+source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=905795818ddb322ea151abe30e81bec00de7bed4#905795818ddb322ea151abe30e81bec00de7bed4"
 dependencies = [
  "cabuya",
  "coqui-peer-webcrypto",
@@ -332,7 +332,7 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 [[package]]
 name = "cabuya"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/cabuya?rev=dd94f6e4d1a5c5c1a02339997c6adbf17053d391#dd94f6e4d1a5c5c1a02339997c6adbf17053d391"
+source = "git+https://github.com/Boriken-Dev/cabuya?rev=f4ed5d981644f96dcca03a896f8ebab29f660b82#f4ed5d981644f96dcca03a896f8ebab29f660b82"
 dependencies = [
  "coqui-builder",
  "coqui-net-acl",
@@ -497,7 +497,7 @@ dependencies = [
 [[package]]
 name = "coqui-acp"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=db49d1e161f5fb391f61cb33668ed2dce21250ae#db49d1e161f5fb391f61cb33668ed2dce21250ae"
+source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=1ca2ef2b7518c2a347c195bdb3c139977a953ae9#1ca2ef2b7518c2a347c195bdb3c139977a953ae9"
 dependencies = [
  "agent-client-protocol",
  "futures",
@@ -602,10 +602,11 @@ dependencies = [
 [[package]]
 name = "coqui-transport-web"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-transport-web?rev=3658e278d9772bcff522e51a1cf9a2bbd005c614#3658e278d9772bcff522e51a1cf9a2bbd005c614"
+source = "git+https://github.com/Boriken-Dev/coqui-transport-web?rev=796ef0bba925861dd892b2920183240efb863c48#796ef0bba925861dd892b2920183240efb863c48"
 dependencies = [
  "coqui-builder",
  "coqui-transport",
+ "httparse",
  "mio",
  "rustls",
  "socket2",
