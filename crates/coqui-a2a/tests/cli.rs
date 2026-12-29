@@ -14,6 +14,7 @@ use std::time::{Duration, Instant};
 use cabuya::link::Services;
 use cabuya::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_a2a::{PROTOCOL, Server};
+use coqui_peer::storage::Folder;
 use coqui_peer_webcrypto::{Identity, Trust};
 use support::agent::Echo;
 use support::link::{Host, Setup, WAIT};
@@ -75,7 +76,8 @@ impl Drop for Scratch {
 
 /// A host serving the echo agent to the identity in `key`.
 fn host_for(key: &Path) -> Host {
-    let client = Identity::open_or_create(key).unwrap();
+    let (folder, name) = Folder::of_file(key).unwrap();
+    let client = Identity::open_or_create(&folder, &name).unwrap();
     let store = Arc::new(MemoryPeers::default());
     store
         .put(&PeerRecord::new(&client.peer_id().to_string()).granting(PROTOCOL))

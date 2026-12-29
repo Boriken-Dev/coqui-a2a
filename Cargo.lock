@@ -83,9 +83,10 @@ dependencies = [
 [[package]]
 name = "agentic-peer"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=905795818ddb322ea151abe30e81bec00de7bed4#905795818ddb322ea151abe30e81bec00de7bed4"
+source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=57fc6a923307505b98e6e76753afa7a2ee756fa0#57fc6a923307505b98e6e76753afa7a2ee756fa0"
 dependencies = [
  "cabuya",
+ "coqui-peer",
  "coqui-peer-webcrypto",
  "coqui-transport",
  "mdns-sd",
@@ -332,7 +333,7 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 [[package]]
 name = "cabuya"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/cabuya?rev=f4ed5d981644f96dcca03a896f8ebab29f660b82#f4ed5d981644f96dcca03a896f8ebab29f660b82"
+source = "git+https://github.com/Boriken-Dev/cabuya?rev=8ae5fbe8c9e9ef1893b1d691393b61ede06858d9#8ae5fbe8c9e9ef1893b1d691393b61ede06858d9"
 dependencies = [
  "coqui-builder",
  "coqui-net-acl",
@@ -342,6 +343,7 @@ dependencies = [
  "coqui-transport",
  "serde_json",
  "socket2",
+ "zeroize",
 ]
 
 [[package]]
@@ -497,7 +499,7 @@ dependencies = [
 [[package]]
 name = "coqui-acp"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=1ca2ef2b7518c2a347c195bdb3c139977a953ae9#1ca2ef2b7518c2a347c195bdb3c139977a953ae9"
+source = "git+https://github.com/Boriken-Dev/coqui-acp?rev=d2ec9189d8e6694b88dd7bd009a452a3f2f53d4e#d2ec9189d8e6694b88dd7bd009a452a3f2f53d4e"
 dependencies = [
  "agent-client-protocol",
  "futures",
@@ -530,7 +532,7 @@ source = "git+https://github.com/Boriken-Dev/coqui-net-acl?rev=c8e7f7c1c566ba050
 [[package]]
 name = "coqui-peer"
 version = "0.0.0-alpha.1"
-source = "git+https://github.com/Boriken-Dev/coqui-peer?rev=51447094f485bf2a715939d76c6d8c3d1cddaa9b#51447094f485bf2a715939d76c6d8c3d1cddaa9b"
+source = "git+https://github.com/Boriken-Dev/coqui-peer?rev=9e9f20669ce15b90265617901d583bc831ad446d#9e9f20669ce15b90265617901d583bc831ad446d"
 dependencies = [
  "coqui-builder",
  "data-encoding",
@@ -538,6 +540,7 @@ dependencies = [
  "hmac 0.13.0",
  "md-5",
  "rand_core 0.6.4",
+ "rustix",
  "sha1",
  "sha2 0.11.1",
  "spake2",
@@ -548,7 +551,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-noise"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=516fd5d6b3209f4b002acae4b97482f3d3435a4f#516fd5d6b3209f4b002acae4b97482f3d3435a4f"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-noise?rev=3e05ae31f862927c4ac00e2814f3496565c42dee#3e05ae31f862927c4ac00e2814f3496565c42dee"
 dependencies = [
  "aes-gcm",
  "coqui-builder",
@@ -565,7 +568,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-tls"
 version = "0.0.0-alpha.1"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-tls?rev=c3d665a5821a415fb6d83a488282bab2baca1e9a#c3d665a5821a415fb6d83a488282bab2baca1e9a"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-tls?rev=e00885ec1f05eeec7f9b7ddceaefa9070b15f76f#e00885ec1f05eeec7f9b7ddceaefa9070b15f76f"
 dependencies = [
  "coqui-builder",
  "coqui-peer",
@@ -576,7 +579,7 @@ dependencies = [
 [[package]]
 name = "coqui-peer-webcrypto"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=784cb5ea5227fc979df510c7befe47dd19ce33eb#784cb5ea5227fc979df510c7befe47dd19ce33eb"
+source = "git+https://github.com/Boriken-Dev/coqui-peer-webcrypto?rev=05d8fc85622c8e69ccc190cc4115dbee971482d8#05d8fc85622c8e69ccc190cc4115dbee971482d8"
 dependencies = [
  "aes-gcm",
  "coqui-builder",

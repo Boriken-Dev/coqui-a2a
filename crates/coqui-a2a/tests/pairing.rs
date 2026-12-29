@@ -13,6 +13,7 @@ use cabuya::mux::LinkStream;
 use cabuya::pairing;
 use cabuya::peers::{FilePeers, PeerRecord, PeerStore};
 use coqui_a2a::{Client, ClientError, PROTOCOL, Server};
+use coqui_peer::storage::Folder;
 use coqui_peer_webcrypto::pair::{CodeAlphabet, Pin};
 use coqui_peer_webcrypto::{Identity, Trust, TrustStore};
 use coqui_transport::Channel as _;
@@ -40,10 +41,11 @@ fn proof_limits() -> Limits {
 #[test]
 fn one_pairing_serves_the_first_protocol_and_a_grant_adds_a2a_with_no_second_pairing() {
     let dir = temp("paired");
-    let server_identity = Identity::open_or_create(&dir.join("server-identity")).unwrap();
-    let client_identity = Identity::open_or_create(&dir.join("client-identity")).unwrap();
-    let server_store = TrustStore::open(&dir.join("server-trust")).unwrap();
-    let client_store = TrustStore::open(&dir.join("client-trust")).unwrap();
+    let folder = Folder::at(&dir);
+    let server_identity = Identity::open_or_create(&folder, "server-identity").unwrap();
+    let client_identity = Identity::open_or_create(&folder, "client-identity").unwrap();
+    let server_store = TrustStore::open(Folder::at(dir.join("server-trust")));
+    let client_store = TrustStore::open(Folder::at(dir.join("client-trust")));
 
     // The one pairing, with a PIN, over a real WebSocket.
     let listener = Listener::builder("127.0.0.1:0".parse().unwrap(), ServerTls::Plain)

@@ -17,7 +17,15 @@ use std::sync::Arc;
 use cabuya::link::Services;
 use cabuya::peers::{MemoryPeers, PeerRecord, PeerStore};
 use coqui_a2a::{PROTOCOL, Server};
+use coqui_peer::storage::Folder;
 use coqui_peer_webcrypto::{Identity, Trust};
+
+/// The identity in the file at `path`, made when absent.
+fn identity_at(path: Option<PathBuf>, flag: &str) -> Result<Identity, String> {
+    let path = path.ok_or_else(|| format!("{flag} is needed"))?;
+    let (folder, name) = Folder::of_file(path).map_err(|error| error.to_string())?;
+    Identity::open_or_create(&folder, &name).map_err(|error| error.to_string())
+}
 
 fn main() -> Result<(), String> {
     let mut identity: Option<PathBuf> = None;
@@ -31,10 +39,8 @@ fn main() -> Result<(), String> {
             _ => return Err(format!("unknown flag {flag}")),
         }
     }
-    let identity = Identity::open_or_create(&identity.ok_or("--identity is needed")?)
-        .map_err(|error| error.to_string())?;
-    let client = Identity::open_or_create(&allowed.ok_or("--allow-identity is needed")?)
-        .map_err(|error| error.to_string())?;
+    let identity = identity_at(identity, "--identity")?;
+    let client = identity_at(allowed, "--allow-identity")?;
 
     let store = Arc::new(MemoryPeers::default());
     store

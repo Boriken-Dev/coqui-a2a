@@ -15,6 +15,7 @@ use cabuya::auth::{self, Proof, Sealed, Trust};
 use cabuya::mux::{Heartbeat, Limits, Mux, Side};
 use clap::{Parser, Subcommand};
 use coqui_a2a::loopback::{Config, Hub, Loopback};
+use coqui_peer::storage::{Access, Folder, Storage as _};
 use coqui_peer_tls as tls;
 use coqui_peer_webcrypto::TrustStore;
 use coqui_transport::{Channel as _, Failure};
@@ -222,8 +223,8 @@ fn token_from(file: &Path, make: bool) -> Result<String, String> {
         && error.kind() == io::ErrorKind::NotFound
     {
         match new_token().and_then(|token| write_token(file, &token)) {
-            Ok(()) => {}
-            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {}
+            // A token that another start wrote meanwhile is the one of both.
+            Ok(_) => {}
             Err(error) => return Err(format!("the token file {shown} could not be made: {error}")),
         }
         opened = std::fs::File::open(file);
@@ -251,8 +252,10 @@ fn new_token() -> io::Result<String> {
     Ok(bytes.iter().map(|byte| format!("{byte:02x}")).collect())
 }
 
-fn write_token(file: &Path, token: &str) -> io::Result<()> {
-    coqui_peer::file::write_new(file, token.as_bytes(), coqui_peer::file::Access::OwnerOnly)
+/// Whether `token` was written: `false` when the file is there already.
+fn write_token(file: &Path, token: &str) -> io::Result<bool> {
+    let (folder, name) = Folder::of_file(file)?;
+    folder.create(&name, token.as_bytes(), Access::OwnerOnly)
 }
 
 /// Refuses a file others could read the token from. On Windows a new file takes its directory's
