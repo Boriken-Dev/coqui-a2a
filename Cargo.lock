@@ -83,7 +83,7 @@ dependencies = [
 [[package]]
 name = "agentic-peer"
 version = "0.0.0-alpha.0"
-source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=071bf4e002df306bef528147751dfe1cd70af75d#071bf4e002df306bef528147751dfe1cd70af75d"
+source = "git+https://github.com/Boriken-Dev/agentic-peer?rev=6040ef4a76f8b25d749d82a27cbf794c5cda0c46#6040ef4a76f8b25d749d82a27cbf794c5cda0c46"
 dependencies = [
  "cabuya",
  "coqui-peer",
@@ -1627,9 +1627,9 @@ dependencies = [
 
 [[package]]
 name = "mdns-sd"
-version = "0.21.7"
+version = "0.23.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e6743ed743ff2bada2b8651ef298d3f98addb0b74844f19cdd57137d8bd0219e"
+checksum = "8f8b7c8adf0f20ef79dcd97e3d53ef9b733ed47496611a9abbccd2f8fd4eeaef"
 dependencies = [
  "fastrand",
  "flume",

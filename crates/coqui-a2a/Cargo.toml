@@ -44,7 +44,7 @@ hyper-util = { version = "0.1", default-features = false, features = ["tokio", "
 subtle = { version = "2.6", default-features = false, optional = true }
 clap = { version = "4", features = ["derive", "env"], optional = true }
 # The command's home: where this user's identity and trust store live.
-agentic-peer = { git = "https://github.com/Boriken-Dev/agentic-peer", rev = "071bf4e002df306bef528147751dfe1cd70af75d", optional = true }
+agentic-peer = { git = "https://github.com/Boriken-Dev/agentic-peer", rev = "6040ef4a76f8b25d749d82a27cbf794c5cda0c46", optional = true }
 coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "e96bb073884deedf5fb5d23642c6a806d818b50c", optional = true }
 # The WebSocket dialer of the command.
 coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-web", rev = "796ef0bba925861dd892b2920183240efb863c48", features = ["websocket"], optional = true }
