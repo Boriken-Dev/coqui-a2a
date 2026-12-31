@@ -58,7 +58,7 @@ url = { version = "2.5", optional = true }
 [dev-dependencies]
 # The tests prove and pair over the link, and run the loopback endpoint.
 cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "3a14c251fb7bb125a6e805ab30acce9545238caf", features = ["sealed", "forward"] }
-coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "ecad7d4d4e419c88b5b5029ea93ece82460e91af" }
+coqui-acp = { git = "https://github.com/Boriken-Dev/coqui-acp", rev = "2375bc2198aad470c22467df6833004388428a12" }
 # The keys and trust stores the tests and the example keep in files.
 coqui-peer = { git = "https://github.com/Boriken-Dev/coqui-peer", rev = "02f191f389a6f92e4cd000c18f2393216843b556", features = ["folder"] }
 coqui-peer-webcrypto = { git = "https://github.com/Boriken-Dev/coqui-peer-webcrypto", rev = "3df628d16a81f1c84d8e8b280db8f4f1cee847c7", features = ["pin"] }
