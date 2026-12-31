@@ -13,7 +13,7 @@ use cabuya::link::{self, Host as LinkHost, Options, Services};
 use cabuya::mux::{Limits, Mux, Side};
 use cabuya::peers::{NoEvents, PeerStore};
 use coqui_peer_webcrypto::{Identity, PeerId, Trust, WebCrypto};
-use coqui_transport::Channel as _;
+use coqui_transport::{Channel as _, ListenFault};
 use coqui_transport_web::websocket::{Dialer as WsDialer, Frames, Listener, ServerTls};
 use coqui_transport_web::{Dialer as _, Kind, Limits as WebLimits};
 
@@ -115,8 +115,12 @@ impl Host {
         let accept = thread::spawn(move || {
             let mut links: Vec<JoinHandle<()>> = Vec::new();
             while !flag.load(Ordering::SeqCst) {
-                let Ok(pending) = listener.next(Some(Duration::from_millis(50))) else {
-                    continue;
+                let pending = match listener.next(Some(Duration::from_millis(50))) {
+                    Ok(Some(pending)) => pending,
+                    Err(error) if matches!(error.fault, ListenFault::Listener) => {
+                        panic!("the listener failed: {}", error.failure)
+                    }
+                    Ok(None) | Err(_) => continue,
                 };
                 let (method, store, services) = (
                     Arc::clone(&method),

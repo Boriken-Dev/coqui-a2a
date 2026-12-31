@@ -59,7 +59,12 @@ fn one_pairing_serves_the_first_protocol_and_a_grant_adds_a2a_with_no_second_pai
     let responder = {
         let (identity, store, desk) = (server_identity.clone(), server_store.clone(), desk.clone());
         thread::spawn(move || {
-            let channel = listener.next(Some(WAIT)).unwrap().handshake().unwrap();
+            let channel = listener
+                .next(Some(WAIT))
+                .unwrap()
+                .expect("a connection in time")
+                .handshake()
+                .unwrap();
             let paired = pairing::respond(&channel, &identity.into(), &store, &desk, None, WAIT);
             channel.close();
             paired.map(|paired| paired.peer.id().to_string())
